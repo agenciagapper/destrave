@@ -85,20 +85,18 @@
     items.forEach(function (el) { el.classList.add('is-in'); });
   }
 
-  /* ---------- Barra fixa de inscrição (celular) ----------
-     Aparece depois do topo; some quando o formulário ou a chamada final
-     estão na tela, para não cobrir o próprio botão. */
-  var bar = document.querySelector('.sticky-cta');
-  var hero = document.querySelector('.hero');
-  if (bar && hero && 'IntersectionObserver' in window) {
-    var vis = {};
-    var watch = [hero, document.getElementById('inscricao'), document.querySelector('.final')].filter(Boolean);
+  /* ---------- Barra fixa inferior ----------
+     Aparece depois da primeira dobra (onde está o formulário) e some
+     de novo se o formulário voltar para a tela. */
+  var bar = document.querySelector('.bottom-nav');
+  var form0 = document.getElementById('form-inscricao');
+  if (bar && form0 && 'IntersectionObserver' in window) {
     var barIo = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { vis[watch.indexOf(e.target)] = e.isIntersecting; });
-      var hide = Object.keys(vis).some(function (k) { return vis[k]; });
-      bar.classList.toggle('is-on', !hide);
-    }, { threshold: 0.12 });
-    watch.forEach(function (el) { barIo.observe(el); });
+      var e = entries[0];
+      var passou = !e.isIntersecting && e.boundingClientRect.top < 0;
+      bar.classList.toggle('is-on', passou);
+    }, { threshold: 0 });
+    barIo.observe(form0);
   }
 
   /* ---------- Página de obrigado ---------- */
