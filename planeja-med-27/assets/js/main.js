@@ -99,6 +99,19 @@
     barIo.observe(form0);
   }
 
+  /* ---------- Botões que levam ao formulário ----------
+     Rola até o form e já deixa o cursor no primeiro campo. */
+  $all('a[href="#form-inscricao"]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      var alvoForm = document.getElementById('form-inscricao');
+      if (!alvoForm) return;
+      setTimeout(function () {
+        var campo = alvoForm.elements.nome;
+        if (campo && !campo.value) campo.focus({ preventScroll: true });
+      }, 650);
+    });
+  });
+
   /* ---------- Página de obrigado ---------- */
   var nomeEl = document.querySelector('[data-nome-lead]');
   if (nomeEl) {
@@ -252,13 +265,13 @@
       return;
     }
 
-    /* text/plain evita o preflight de CORS; Make, n8n e similares leem o JSON do corpo. */
+    /* Formulário codificado: é uma requisição "simples" (sem preflight de CORS)
+       e o webhook do Make já separa cada campo. */
     var ctrl = 'AbortController' in window ? new AbortController() : null;
     var limite = setTimeout(function () { if (ctrl) ctrl.abort(); }, 10000);
     fetch(CFG.webhook, {
       method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-      body: JSON.stringify(payload(eventId)),
+      body: new URLSearchParams(payload(eventId)),
       keepalive: true,
       signal: ctrl ? ctrl.signal : undefined
     }).then(function (r) {

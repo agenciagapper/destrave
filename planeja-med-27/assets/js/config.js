@@ -5,9 +5,11 @@
    ========================================================================== */
 window.PM_CONFIG = {
 
-  /* Para onde vão as inscrições (Make, CRM, Dash…). Recebe POST com JSON
-     no corpo. VAZIO = NENHUM LEAD É GUARDADO: preencher antes de anunciar. */
-  webhook: '',
+  /* Para onde vão as inscrições: cenário do Make "RMA | Planeja Med 2027 · LP → Planilha"
+     (time Tráfego), que grava na planilha "RMA | Planeja MED 2027". Recebe POST como
+     formulário (nome, whatsapp, email, especialidade, UTMs, event_id…).
+     VAZIO = NENHUM LEAD É GUARDADO. */
+  webhook: 'https://hook.us1.make.com/3lttfamv9sgpwsbhbojetblpdrhw4oje',
 
   /* Meta Pixel (só os números) e Google Analytics 4 (G-XXXXXXX).
      Com o pixel: PageView nas duas páginas e Lead na página de obrigado,
