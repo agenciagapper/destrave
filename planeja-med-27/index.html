@@ -7,11 +7,15 @@
   <title>Planeja Med 2027 · Aula online, ao vivo e gratuita · 20/12</title>
   <meta name="description" content="Em uma aula ao vivo, Guilherme Oliveira, Rogério Magalhães e Dr. Domingos Mantelli mostram como montar o plano de 2027 para a sua clínica lucrar até 5x mais sem que você precise trabalhar o dobro.">
   <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://rmaeducacao.com.br/planeja-med-27/">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Planeja Med 2027 · Aula ao vivo e gratuita · 20/12">
   <meta property="og:description" content="O passo a passo para fazer até R$ 600 mil por mês na sua clínica.">
-  <meta property="og:image" content="assets/img/hero-1280.webp">
+  <meta property="og:url" content="https://rmaeducacao.com.br/planeja-med-27/">
+  <meta property="og:image" content="https://rmaeducacao.com.br/planeja-med-27/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#071526">
@@ -43,7 +47,7 @@
       </a>
 
       <div class="hero__text">
-        <p class="kicker">Aula online e gratuita · 20/12</p>
+        <p class="kicker">Aula ao vivo e gratuita · domingo, 20/12<span data-hora=" · {h}"></span></p>
         <h1 class="hero__title">
           O passo a passo para fazer até <em>R$&nbsp;600 mil por mês</em> na sua clínica.
         </h1>
@@ -67,19 +71,19 @@
     <section class="section section--alt signup" id="inscricao">
       <div class="container signup__grid">
         <div class="signup__intro">
-          <h2 class="h2">Garanta agora a sua vaga na aula do dia 20/12.</h2>
+          <h2 class="h2">Garanta agora a sua vaga na aula de domingo, 20/12<span data-hora=", às {h}"></span>.</h2>
           <p class="lead">
             A aula é online, ao vivo e gratuita. Preencha os campos e a sua vaga
             fica confirmada na hora.
           </p>
+          <p class="countdown"><span class="countdown__dot" aria-hidden="true"></span><span data-contador>Faltam poucos dias</span></p>
         </div>
 
-        <form class="form" id="form-inscricao" action="obrigado.html" method="get"
-              data-endpoint="" novalidate>
-          <h2 class="form__title">
+        <form class="form" id="form-inscricao" action="obrigado.html" method="post" novalidate>
+          <p class="form__title">
             <span class="only-desktop">Preencha para se inscrever</span>
             <span class="only-mobile">Garanta sua vaga gratuita</span>
-          </h2>
+          </p>
 
           <div class="field">
             <label for="f-nome">Nome</label>
@@ -104,15 +108,53 @@
 
           <div class="field">
             <label for="f-especialidade">Especialidade</label>
-            <input id="f-especialidade" name="especialidade" type="text"
-                   placeholder="Ex.: dermatologia" required>
+            <select id="f-especialidade" name="especialidade" required>
+              <option value="" selected disabled>Escolha a sua especialidade</option>
+              <option>Clínica médica</option>
+              <option>Cardiologia</option>
+              <option>Dermatologia</option>
+              <option>Endocrinologia</option>
+              <option>Ginecologia e obstetrícia</option>
+              <option>Oftalmologia</option>
+              <option>Ortopedia</option>
+              <option>Pediatria</option>
+              <option>Psiquiatria</option>
+              <option>Cirurgia plástica</option>
+              <option>Outra</option>
+            </select>
             <p class="field__error" aria-live="polite"></p>
           </div>
 
+          <div class="field field--outra" hidden>
+            <label for="f-especialidade-outra">Qual especialidade?</label>
+            <input id="f-especialidade-outra" name="especialidade_outra" type="text"
+                   placeholder="Ex.: nutrologia">
+          </div>
+
+          <div class="hp" aria-hidden="true">
+            <label for="f-site">Não preencha</label>
+            <input id="f-site" name="site" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
           <button class="btn btn--block" type="submit">Quero minha vaga gratuita</button>
-          <p class="form__micro">A inscrição é gratuita e leva menos de um minuto.</p>
+          <p class="form__micro">
+            Seus dados ficam com a RMA Educação e servem para enviar o acesso e os
+            lembretes da aula. Sem spam.
+            <a href="politica-de-privacidade.html" target="_blank" rel="noopener">Política de privacidade</a>
+          </p>
           <p class="form__status" role="status" aria-live="polite"></p>
         </form>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PROVA SOCIAL · números públicos do grupo (site do MedGest Pro)
+         ============================================================ -->
+    <section class="proof" aria-label="A RMA Educação em números">
+      <div class="container proof__grid">
+        <div class="proof__item" data-reveal><strong>+2.000</strong><span>médicos e clínicas já treinados</span></div>
+        <div class="proof__item" data-reveal><strong>+50 mil</strong><span>pessoas impactadas pelos eventos</span></div>
+        <div class="proof__item" data-reveal><strong>3</strong><span>especialistas ao vivo, montando o plano com você</span></div>
       </div>
     </section>
 
@@ -136,9 +178,41 @@
     </section>
 
     <!-- ============================================================
-         03 · O QUE FICOU PARA DEPOIS
+         07 · QUEM CONDUZ
          ============================================================ -->
     <section class="section section--alt">
+      <div class="container stack-40">
+        <h2 class="h1" data-reveal>Quem conduz a aula.</h2>
+        <ul class="people">
+          <li class="person" data-reveal>
+            <img src="assets/img/guilherme.webp" alt="Guilherme Oliveira no palco"
+                 width="714" height="920" loading="lazy" decoding="async">
+            <p class="kicker">Conduz a aula</p>
+            <h3>Guilherme Oliveira</h3>
+            <p>Apresenta o passo a passo e monta o plano de 2027 ao vivo, com você.</p>
+          </li>
+          <li class="person" data-reveal>
+            <img src="assets/img/rogerio.webp" alt="Rogério Magalhães no palco"
+                 width="714" height="920" loading="lazy" decoding="async">
+            <p class="kicker">Consultor</p>
+            <h3>Rogério Magalhães</h3>
+            <p>Traz a visão de quem acompanha a gestão de clínicas por dentro.</p>
+          </li>
+          <li class="person" data-reveal>
+            <img src="assets/img/domingos.webp" alt="Dr. Domingos Mantelli no palco"
+                 width="714" height="920" loading="lazy" decoding="async">
+            <p class="kicker">Médico</p>
+            <h3>Dr. Domingos Mantelli</h3>
+            <p>Traz a visão de quem está no consultório e também à frente do negócio.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         03 · O QUE FICOU PARA DEPOIS
+         ============================================================ -->
+    <section class="section decisions-sec">
       <div class="container stack-32">
         <h2 class="h2" data-reveal>O lucro da clínica depende de decisões que você nunca teve tempo de tomar.</h2>
         <ol class="grid-2 decisions">
@@ -158,16 +232,16 @@
     <!-- ============================================================
          04 · A AULA  +  05 · O QUE VOCÊ LEVA
          ============================================================ -->
-    <section class="section class-intro">
+    <section class="section section--alt class-intro">
       <div class="container stack-28" data-reveal>
-        <p class="kicker">20 de dezembro · ao vivo</p>
+        <p class="kicker">Domingo, 20 de dezembro<span data-hora=" · {h}"></span> · ao vivo</p>
         <h2 class="h1">Em uma aula, você sai com o plano de 2027 da sua clínica.</h2>
         <p class="lead">Uma aula online, ao vivo e gratuita para médicos que têm clínica ou consultório e querem entrar em 2027 com a conta feita.</p>
         <p class="lead">Guilherme Oliveira conduz a aula, ao lado de Rogério Magalhães e Dr. Domingos Mantelli. Juntos, eles mostram o passo a passo para a sua clínica chegar a até R$&nbsp;600 mil por mês e lucrar até 5x mais, sem que você precise trocar tempo por dinheiro.</p>
       </div>
     </section>
 
-    <section class="section section--flush-top">
+    <section class="section section--alt section--flush-top takeaways-sec">
       <div class="container stack-32">
         <h2 class="h3" data-reveal>O que você leva da aula.</h2>
         <ul class="grid-2 takeaways">
@@ -199,7 +273,7 @@
     <!-- ============================================================
          06 · PARA QUEM É
          ============================================================ -->
-    <section class="section section--alt">
+    <section class="section">
       <div class="container fit">
         <div class="fit__col" data-reveal>
           <h2 class="h3">Esta aula é para você se…</h2>
@@ -220,38 +294,6 @@
     </section>
 
     <!-- ============================================================
-         07 · QUEM CONDUZ
-         ============================================================ -->
-    <section class="section">
-      <div class="container stack-40">
-        <h2 class="h1" data-reveal>Quem conduz a aula.</h2>
-        <ul class="people">
-          <li class="person" data-reveal>
-            <img src="assets/img/guilherme.webp" alt="Guilherme Oliveira no palco"
-                 width="714" height="920" loading="lazy" decoding="async">
-            <p class="kicker">Conduz a aula</p>
-            <h3>Guilherme Oliveira</h3>
-            <p>Apresenta o passo a passo e monta o plano de 2027 ao vivo, com você.</p>
-          </li>
-          <li class="person" data-reveal>
-            <img src="assets/img/rogerio.webp" alt="Rogério Magalhães no palco"
-                 width="714" height="920" loading="lazy" decoding="async">
-            <p class="kicker">Consultor</p>
-            <h3>Rogério Magalhães</h3>
-            <p>Traz a visão de quem acompanha a gestão de clínicas por dentro.</p>
-          </li>
-          <li class="person" data-reveal>
-            <img src="assets/img/domingos.webp" alt="Dr. Domingos Mantelli no palco"
-                 width="714" height="920" loading="lazy" decoding="async">
-            <p class="kicker">Médico</p>
-            <h3>Dr. Domingos Mantelli</h3>
-            <p>Traz a visão de quem está no consultório e também à frente do negócio.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============================================================
          08 · POR QUE EM DEZEMBRO
          ============================================================ -->
     <section class="section section--alt">
@@ -259,7 +301,7 @@
         <h2 class="h1">Janeiro começa com a agenda aberta.</h2>
         <p class="lead">A equipe volta de férias, os boletos do começo do ano chegam e o primeiro paciente já está marcado.</p>
         <p class="lead">Quem deixa para planejar em janeiro passa o ano correndo atrás.</p>
-        <p class="lead lead--strong">A aula do dia 20/12 existe para você fechar 2026 com o plano de 2027 pronto.</p>
+        <p class="lead lead--strong">A aula de domingo, 20/12, existe para você fechar 2026 com o plano de 2027 pronto.</p>
       </div>
     </section>
 
@@ -269,7 +311,7 @@
     <section class="section section--compact">
       <div class="container">
         <dl class="chips">
-          <div class="chip" data-reveal><dt>Data</dt><dd>20 de dezembro</dd></div>
+          <div class="chip" data-reveal><dt>Data</dt><dd>Domingo, 20 de dezembro<span data-hora=", às {h}"></span></dd></div>
           <div class="chip" data-reveal><dt>Formato</dt><dd>Online e ao vivo</dd></div>
           <div class="chip" data-reveal><dt>Investimento</dt><dd>Gratuito</dd></div>
           <div class="chip" data-reveal><dt>Inscrição</dt><dd>Pelo formulário desta página</dd></div>
@@ -289,6 +331,10 @@
             <p>Sim. A inscrição não tem custo. É um convite da RMA Educação para médicos da sua rede.</p>
           </details>
           <details class="faq__item">
+            <summary>Que dia e que horas é a aula?</summary>
+            <p>No domingo, 20 de dezembro<span data-hora=", às {h} (horário de Brasília)"></span>, ao vivo e online.<span data-sem-hora> O horário e o link chegam pelo grupo de WhatsApp da aula, que você recebe logo depois da inscrição.</span></p>
+          </details>
+          <details class="faq__item">
             <summary>Fazer R$&nbsp;600 mil por mês é garantido?</summary>
             <p>Não, e desconfie de quem garantir. A aula entrega o passo a passo e o plano. O resultado depende de como cada clínica aplica.</p>
           </details>
@@ -302,7 +348,7 @@
           </details>
           <details class="faq__item">
             <summary>Como eu recebo o acesso?</summary>
-            <p>Depois da inscrição, você recebe as instruções para entrar na aula ao vivo.</p>
+            <p>Logo depois da inscrição, você entra no grupo de WhatsApp da aula. É por lá que chegam o link de acesso e os lembretes.</p>
           </details>
         </div>
       </div>
@@ -316,8 +362,9 @@
       <div class="container final__inner" data-reveal>
         <h2 class="h1">Chega de fechar o ano com a agenda cheia e o lucro parado.</h2>
         <p class="lead">Entre em 2027 com meta, preço e prioridades definidos para a sua clínica.</p>
-        <p class="lead">Faça sua inscrição agora e garanta sua vaga na aula do dia 20/12.</p>
-        <a class="btn" href="#inscricao">Garantir minha vaga</a>
+        <p class="lead">Faça sua inscrição agora e garanta sua vaga na aula de domingo, 20/12<span data-hora=", às {h}"></span>.</p>
+        <p class="countdown countdown--center"><span class="countdown__dot" aria-hidden="true"></span><span data-contador>Faltam poucos dias</span></p>
+        <a class="btn" href="#inscricao">Garantir minha vaga para domingo</a>
       </div>
     </section>
 
@@ -325,11 +372,20 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <p>RMA Educação · Planeja Med 27</p>
-      <p>Aula online e gratuita · 20/12</p>
+      <p>© 2026 RMA Educação · Planeja Med 27</p>
+      <p class="footer__links">
+        <a href="politica-de-privacidade.html">Política de privacidade</a>
+        <a data-wa-equipe href="#" target="_blank" rel="noopener">Fale com a equipe</a>
+      </p>
     </div>
   </footer>
 
+  <div class="sticky-cta" aria-hidden="false">
+    <p><strong>Aula gratuita</strong><span>Domingo, 20/12<span data-hora=" · {h}"></span></span></p>
+    <a class="btn" href="#inscricao">Garantir vaga</a>
+  </div>
+
+  <script src="assets/js/config.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 </body>
 </html>

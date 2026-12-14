@@ -14,7 +14,7 @@
 
   <!-- ============================================================
        01 · CONFIRMAÇÃO
-       Link do grupo: trocar o href de .js-grupo pelo convite do WhatsApp.
+       Link do grupo, horário e pixel: assets/js/config.js.
        ============================================================ -->
   <header class="section final confirm">
     <div class="final__bg" aria-hidden="true"></div>
@@ -28,9 +28,10 @@
         <svg viewBox="0 0 24 24" width="34" height="34"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </span>
       <p class="kicker">Inscrição confirmada</p>
-      <h1 class="h1 confirm__title">Sua vaga está garantida. Falta um passo.</h1>
-      <p class="lead">Entre no grupo de WhatsApp da aula. É por lá que chega o link de acesso no dia 20/12, junto com os lembretes.</p>
+      <h1 class="h1 confirm__title">Sua vaga está garantida<span data-nome-lead></span>. Falta um passo.</h1>
+      <p class="lead">Entre no grupo de WhatsApp da aula. É por lá que chega o link de acesso no domingo, 20/12, junto com os lembretes.</p>
       <a class="btn js-grupo" href="#" target="_blank" rel="noopener">Entrar no grupo da aula</a>
+      <p class="countdown"><span class="countdown__dot" aria-hidden="true"></span><span data-contador>Faltam poucos dias</span></p>
     </div>
   </header>
 
@@ -53,30 +54,47 @@
 
     <!-- ============================================================
          03 · SALVE A DATA
-         Horário da aula ainda não definido: o link da agenda marca o dia inteiro.
+         O link da agenda é montado pelo main.js a partir de config.js
+         (sem inicioISO, marca o dia inteiro).
          ============================================================ -->
     <section class="section">
       <div class="container container--narrow stack-32">
         <p class="kicker">Salve a data</p>
         <dl class="chips chips--3">
-          <div class="chip"><dt>Data</dt><dd>20 de dezembro</dd></div>
+          <div class="chip"><dt>Data</dt><dd>Domingo, 20 de dezembro<span data-hora=", às {h}"></span></dd></div>
           <div class="chip"><dt>Formato</dt><dd>Online e ao vivo</dd></div>
           <div class="chip"><dt>Com</dt><dd>Guilherme Oliveira, Rogério Magalhães e Dr. Domingos Mantelli</dd></div>
         </dl>
-        <a class="btn btn--ghost" target="_blank" rel="noopener"
-           href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Planeja%20Med%202027%20%C2%B7%20Aula%20ao%20vivo&amp;dates=20261220/20261221&amp;details=Aula%20online%2C%20ao%20vivo%20e%20gratuita%20com%20Guilherme%20Oliveira%2C%20Rog%C3%A9rio%20Magalh%C3%A3es%20e%20Dr.%20Domingos%20Mantelli.%20O%20link%20chega%20pelo%20grupo%20de%20WhatsApp.">
+        <a class="btn btn--ghost js-agenda" target="_blank" rel="noopener"
+           href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Planeja%20Med%202027%20%C2%B7%20Aula%20ao%20vivo&amp;dates=20261220/20261221">
           Adicionar à agenda
         </a>
+
+        <div class="invite">
+          <div>
+            <h2>Tem sócio ou colega de clínica?</h2>
+            <p>O plano de 2027 sai melhor quando quem decide junto assiste junto. Mande o convite pelo WhatsApp.</p>
+          </div>
+          <a class="btn btn--ghost js-convite" href="https://wa.me/" target="_blank" rel="noopener">Convidar pelo WhatsApp</a>
+        </div>
+
+        <a class="btn js-grupo" href="#" target="_blank" rel="noopener">Entrar no grupo da aula</a>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container container--narrow footer__inner">
-      <p>RMA Educação · Planeja Med 27</p>
-      <p>Aula online e gratuita · 20/12</p>
+      <p>© 2026 RMA Educação · Planeja Med 27</p>
+      <p class="footer__links">
+        <a href="politica-de-privacidade.html">Política de privacidade</a>
+        <a data-wa-equipe href="#" target="_blank" rel="noopener">Fale com a equipe</a>
+      </p>
     </div>
   </footer>
+
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
 
 </body>
 </html>
