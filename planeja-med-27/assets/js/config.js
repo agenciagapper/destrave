@@ -19,7 +19,7 @@ window.PM_CONFIG = {
 
   /* Convite do grupo de WhatsApp da aula (https://chat.whatsapp.com/…).
      Vazio: o botão do obrigado manda para o WhatsApp da equipe, se houver. */
-  grupoWhatsapp: '',
+  grupoWhatsapp: 'https://chat.whatsapp.com/FqBVO2krSXrBgQfPWNVOdP?s=sw&p=i&mlu=4&ilr=4&iam=2',
 
   /* WhatsApp da equipe RMA, formato internacional só com dígitos
      (ex.: 5511999999999). Aparece no rodapé e na política de privacidade. */
